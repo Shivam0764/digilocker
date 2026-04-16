@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Password Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            width: 300px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .password-display {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .password-display input {
+            width: 70%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .password-display button {
+            padding: 10px;
+            border: none;
+            background-color: #28a745;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .password-display button:hover {
+            background-color: #218838;
+        }
+
+        .settings {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .settings label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .settings input[type="number"] {
+            width: 50px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .custom-password {
+            margin-top: 20px;
+        }
+
+        .custom-password input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .custom-password button {
+            width: 100%;
+        }
+
+        .validation-result {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Random Password Generator</h1>
+        <div class="password-display">
+            <input type="text" id="password" readonly>
+            <button onclick="copyPassword()">Copy</button>
+        </div>
+        <div class="settings">
+            <label for="length">Password Length:</label>
+            <input type="number" id="length" min="4" max="50" value="12">
+            
+            <label>
+                <input type="checkbox" id="uppercase" checked> Include Uppercase
+            </label>
+            <label>
+                <input type="checkbox" id="lowercase" checked> Include Lowercase
+            </label>
+            <label>
+                <input type="checkbox" id="numbers" checked> Include Numbers
+            </label>
+            <label>
+                <input type="checkbox" id="symbols" checked> Include Symbols
+            </label>
+        </div>
+        <button onclick="generatePassword()">Generate Password</button>
+
+        <!-- Custom Password Section -->
+        <div class="custom-password">
+            <h3>Check Your Password</h3>
+            <input type="text" id="custom-password-input" placeholder="Enter your password">
+            <button onclick="validatePassword()">Validate Password</button>
+            <div id="validation-result" class="validation-result"></div>
+        </div>
+    </div>
+
+    <script>
+        function generatePassword() {
+            const length = document.getElementById('length').value;
+            const uppercase = document.getElementById('uppercase').checked;
+            const lowercase = document.getElementById('lowercase').checked;
+            const numbers = document.getElementById('numbers').checked;
+            const symbols = document.getElementById('symbols').checked;
+
+            const uppercaseChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowercaseChars = 'abcdefghijklmnopqrstuvwxyz';
+            const numberChars = '0123456789';
+            const symbolChars = '!@#$%^&*()_+[]{}|;:,.<>?';
+
+            let allChars = '';
+            if (uppercase) allChars += uppercaseChars;
+            if (lowercase) allChars += lowercaseChars;
+            if (numbers) allChars += numberChars;
+            if (symbols) allChars += symbolChars;
+
+            if (allChars === '') {
+                alert('Please select at least one character type.');
+                return;
+            }
+
+            let password = '';
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * allChars.length);
+                password += allChars[randomIndex];
+            }
+
+            document.getElementById('password').value = password;
+        }
+
+        function copyPassword() {
+            const passwordField = document.getElementById('password');
+            passwordField.select();
+            document.execCommand('copy');
+            alert('Password copied to clipboard!');
+        }
+
+        function validatePassword() {
+            const customPassword = document.getElementById('custom-password-input').value;
+            const uppercase = document.getElementById('uppercase').checked;
+            const lowercase = document.getElementById('lowercase').checked;
+            const numbers = document.getElementById('numbers').checked;
+            const symbols = document.getElementById('symbols').checked;
+
+            let validationMessage = '';
+
+            // Check for uppercase
+            if (uppercase && !/[A-Z]/.test(customPassword)) {
+                validationMessage += 'Password must include uppercase letters.<br>';
+            }
+
+            // Check for lowercase
+            if (lowercase && !/[a-z]/.test(customPassword)) {
+                validationMessage += 'Password must include lowercase letters.<br>';
+            }
+
+            // Check for numbers
+            if (numbers && !/[0-9]/.test(customPassword)) {
+                validationMessage += 'Password must include numbers.<br>';
+            }
+
+            // Check for symbols
+            if (symbols && !/[!@#$%^&*()_+\[\]{}|;:,.<>?]/.test(customPassword)) {
+                validationMessage += 'Password must include symbols.<br>';
+            }
+
+            // Display validation result
+            if (validationMessage === '') {
+                validationMessage = 'Password meets all selected criteria!';
+            }
+
+            document.getElementById('validation-result').innerHTML = validationMessage;
+        }
+    </script>
+</body>
+</html>
