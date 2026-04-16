@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DigiLocker — Secure Digital Document Vault</title>
+  <meta name="description" content="DigiLocker is a secure digital document management system. Store, manage, and share your important documents safely online."/>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!--  AUTH PAGES                                                -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="authSection" class="auth-wrapper">
+
+  <!-- ── HERO / LANDING ── -->
+  <div class="auth-hero">
+    <div class="hero-bg-anim"></div>
+    <div class="hero-content">
+      <div class="logo-block">
+        <div class="logo-icon"><i class="bi bi-shield-lock-fill"></i></div>
+        <div>
+          <h1 class="logo-name">DigiLocker</h1>
+          <p class="logo-sub">India's Secure Document Vault</p>
+        </div>
+      </div>
+      <h2 class="hero-title">Your Documents.<br/>Always Safe. Always Ready.</h2>
+      <p class="hero-desc">Store your Aadhaar, PAN, Degree, and all vital documents securely. Access them anytime, anywhere — with full encryption and privacy.</p>
+      <div class="hero-features">
+        <div class="feat-chip"><i class="bi bi-shield-check"></i> Bank-grade Encryption</div>
+        <div class="feat-chip"><i class="bi bi-cloud-arrow-up"></i> Instant Upload</div>
+        <div class="feat-chip"><i class="bi bi-share"></i> Easy Sharing</div>
+        <div class="feat-chip"><i class="bi bi-lock-fill"></i> Privacy First</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── AUTH FORMS ── -->
+  <div class="auth-form-side">
+    <div class="auth-card glass-card">
+
+      <!-- TABS -->
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="loginTabBtn" onclick="switchTab('login')">Sign In</button>
+        <button class="tab-btn"        id="registerTabBtn" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label><i class="bi bi-envelope"></i> Email Address</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label><i class="bi bi-lock"></i> Password</label>
+          <div class="input-eye">
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <button type="button" onclick="togglePwd('loginPassword',this)"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div id="loginError" class="form-error hidden"></div>
+        <button type="submit" class="btn-primary btn-block" id="loginBtn">
+          <span>Sign In</span><i class="bi bi-arrow-right"></i>
+        </button>
+        <p class="form-demo-hint">🔑 Demo: <b>rahul@example.com</b> / <b>password</b></p>
+      </form>
+
+      <!-- REGISTER FORM -->
+      <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="bi bi-person"></i> Full Name</label>
+            <input type="text" id="regName" placeholder="Rahul Sharma" required />
+          </div>
+          <div class="form-group">
+            <label><i class="bi bi-telephone"></i> Phone</label>
+            <input type="tel" id="regPhone" placeholder="9876543210" maxlength="10" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label><i class="bi bi-envelope"></i> Email Address</label>
+          <input type="email" id="regEmail" placeholder="your@email.com" required />
+        </div>
+        <div class="form-group">
+          <label><i class="bi bi-card-text"></i> Aadhaar Number</label>
+          <input type="text" id="regAadhaar" placeholder="12-digit Aadhaar" maxlength="12" pattern="\d{12}" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label><i class="bi bi-lock"></i> Password</label>
+            <div class="input-eye">
+              <input type="password" id="regPassword" placeholder="Create password" required />
+              <button type="button" onclick="togglePwd('regPassword',this)"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label><i class="bi bi-lock-fill"></i> Confirm Password</label>
+            <div class="input-eye">
+              <input type="password" id="regConfirmPwd" placeholder="Repeat password" required />
+              <button type="button" onclick="togglePwd('regConfirmPwd',this)"><i class="bi bi-eye"></i></button>
+            </div>
+          </div>
+        </div>
+        <div id="registerError" class="form-error hidden"></div>
+        <button type="submit" class="btn-primary btn-block" id="registerBtn">
+          <span>Create Account</span><i class="bi bi-person-plus"></i>
+        </button>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!--  MAIN APP (Dashboard)                                      -->
+<!-- ═════════════════════════════════════════════════════════ -->
+<div id="appSection" class="hidden">
+
+  <!-- ── SIDEBAR ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon-sm"><i class="bi bi-shield-lock-fill"></i></div>
+      <span class="logo-text">DigiLocker</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="javascript:void(0)" class="nav-link active" id="navDashboard" onclick="showPage('dashboard')">
+        <i class="bi bi-grid-1x2-fill"></i><span>Dashboard</span>
+      </a>
+      <a href="javascript:void(0)" class="nav-link" id="navDocuments" onclick="showPage('documents')">
+        <i class="bi bi-folder2-open"></i><span>My Documents</span>
+      </a>
+      <a href="javascript:void(0)" class="nav-link" id="navUpload" onclick="showPage('upload')">
+        <i class="bi bi-cloud-upload-fill"></i><span>Upload Document</span>
+      </a>
+      <a href="javascript:void(0)" class="nav-link" id="navFavorites" onclick="showPage('favorites')">
+        <i class="bi bi-star-fill"></i><span>Favourites</span>
+      </a>
+      <a href="javascript:void(0)" class="nav-link" id="navShared" onclick="showPage('shared')">
+        <i class="bi bi-share-fill"></i><span>Shared</span>
+      </a>
+      <div class="nav-divider"></div>
+      <a href="javascript:void(0)" class="nav-link" id="navProfile" onclick="showPage('profile')">
+        <i class="bi bi-person-circle"></i><span>My Profile</span>
+      </a>
+      <a href="javascript:void(0)" class="nav-link danger" onclick="handleLogout()">
+        <i class="bi bi-box-arrow-left"></i><span>Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- ── MAIN CONTENT ── -->
+  <main class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+      <div class="topbar-search">
+        <i class="bi bi-search"></i>
+        <input type="text" id="globalSearch" placeholder="Search documents..." oninput="handleSearch(this.value)"/>
+      </div>
+      <div class="topbar-right">
+        <button class="notif-btn" onclick="showPage('documents')" id="notifBell" title="Notifications">
+          <i class="bi bi-bell-fill"></i>
+          <span class="notif-badge hidden" id="notifBadge">0</span>
+        </button>
+        <div class="user-chip" id="userChip">
+          <div class="user-avatar" id="userAvatar">R</div>
+          <div class="user-info-chip">
+            <span class="user-name-chip" id="userNameChip">Rahul</span>
+            <span class="user-role-chip">Account Holder</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ─── PAGE: DASHBOARD ─── -->
+    <section class="page active" id="pageDashboard">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Welcome back, <span id="welcomeName">User</span>! 👋</h2>
+          <p class="page-subtitle">Here's your document vault overview</p>
+        </div>
+        <button class="btn-primary" onclick="showPage('upload')">
+          <i class="bi bi-plus-lg"></i> Upload Document
+        </button>
+      </div>
+
+      <!-- Stats Cards -->
+      <div class="stats-grid">
+        <div class="stat-card card-blue">
+          <div class="stat-icon"><i class="bi bi-folder2-open"></i></div>
+          <div class="stat-info">
+            <h3 id="statTotal">0</h3>
+            <p>Total Documents</p>
+          </div>
+          <div class="stat-wave"></div>
+        </div>
+        <div class="stat-card card-green">
+          <div class="stat-icon"><i class="bi bi-hdd-fill"></i></div>
+          <div class="stat-info">
+            <h3 id="statStorage">0 MB</h3>
+            <p>Storage Used</p>
+          </div>
+          <div class="stat-wave"></div>
+        </div>
+        <div class="stat-card card-purple">
+          <div class="stat-icon"><i class="bi bi-share-fill"></i></div>
+          <div class="stat-info">
+            <h3 id="statShared">0</h3>
+            <p>Shared Links</p>
+          </div>
+          <div class="stat-wave"></div>
+        </div>
+        <div class="stat-card card-orange">
+          <div class="stat-icon"><i class="bi bi-star-fill"></i></div>
+          <div class="stat-info">
+            <h3 id="statFav">0</h3>
+            <p>Favourites</p>
+          </div>
+          <div class="stat-wave"></div>
+        </div>
+      </div>
+
+      <!-- Recent + Category -->
+      <div class="dash-grid">
+        <div class="glass-card recent-card">
+          <h3 class="card-title"><i class="bi bi-clock-history"></i> Recent Documents</h3>
+          <div id="recentDocList" class="recent-list">
+            <div class="empty-state-sm">No documents yet. Upload your first document!</div>
+          </div>
+        </div>
+        <div class="glass-card category-card">
+          <h3 class="card-title"><i class="bi bi-pie-chart-fill"></i> Documents by Category</h3>
+          <div id="categoryBreakdown" class="category-breakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PAGE: DOCUMENTS ─── -->
+    <section class="page hidden" id="pageDocuments">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">My Documents</h2>
+          <p class="page-subtitle">All your uploaded documents</p>
+        </div>
+        <div class="page-header-actions">
+          <select id="filterCategory" class="filter-select" onchange="loadDocuments()">
+            <option value="">All Categories</option>
+          </select>
+          <div class="view-toggle">
+            <button id="btnGrid" class="view-btn active" onclick="setView('grid')"><i class="bi bi-grid-3x3-gap-fill"></i></button>
+            <button id="btnList" class="view-btn" onclick="setView('list')"><i class="bi bi-list-ul"></i></button>
+          </div>
+          <button class="btn-primary" onclick="showPage('upload')">
+            <i class="bi bi-plus-lg"></i> Upload
+          </button>
+        </div>
+      </div>
+      <div id="documentsGrid" class="documents-grid"></div>
+    </section>
+
+    <!-- ─── PAGE: UPLOAD ─── -->
+    <section class="page hidden" id="pageUpload">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Upload Document</h2>
+          <p class="page-subtitle">Add a new document to your vault</p>
+        </div>
+      </div>
+      <div class="upload-layout">
+        <div class="glass-card upload-form-card">
+          <form id="uploadForm" onsubmit="handleUpload(event)">
+            <!-- Drop Zone -->
+            <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+              <div class="drop-zone-inner">
+                <div class="drop-icon"><i class="bi bi-cloud-arrow-up-fill"></i></div>
+                <h4>Drag & Drop your file here</h4>
+                <p>or <span class="link-text">click to browse</span></p>
+                <p class="drop-hint">Supports PDF, JPG, PNG, WEBP • Max 10MB</p>
+              </div>
+              <div class="drop-preview hidden" id="dropPreview">
+                <i class="bi bi-file-earmark-check-fill"></i>
+                <span id="dropFileName">file.pdf</span>
+                <button type="button" class="clear-file" onclick="clearFile(event)"><i class="bi bi-x-circle-fill"></i></button>
+              </div>
+            </div>
+            <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png,.webp" hidden onchange="handleFileSelect(this)"/>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="bi bi-type"></i> Document Name *</label>
+                <input type="text" id="upDocName" placeholder="e.g. My Aadhaar Card" required/>
+              </div>
+              <div class="form-group">
+                <label><i class="bi bi-tag"></i> Document Type</label>
+                <input type="text" id="upDocType" placeholder="e.g. Aadhaar, PAN, Degree"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="bi bi-folder"></i> Category *</label>
+              <select id="upCategory" required>
+                <option value="">Select Category</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="bi bi-calendar"></i> Issue Date</label>
+                <input type="date" id="upIssueDate"/>
+              </div>
+              <div class="form-group">
+                <label><i class="bi bi-calendar-x"></i> Expiry Date</label>
+                <input type="date" id="upExpiryDate"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label><i class="bi bi-hash"></i> Document Number</label>
+                <input type="text" id="upDocNumber" placeholder="e.g. XXXX-XXXX-XXXX"/>
+              </div>
+              <div class="form-group">
+                <label><i class="bi bi-building"></i> Issuing Authority</label>
+                <input type="text" id="upIssuer" placeholder="e.g. UIDAI, Income Tax Dept"/>
+              </div>
+            </div>
+            <div class="form-group">
+              <label><i class="bi bi-tags"></i> Tags (comma-separated)</label>
+              <input type="text" id="upTags" placeholder="e.g. identity, aadhaar, important"/>
+            </div>
+            <div id="uploadError" class="form-error hidden"></div>
+            <div id="uploadProgress" class="upload-progress hidden">
+              <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+              <span>Uploading...</span>
+            </div>
+            <button type="submit" class="btn-primary btn-block btn-lg" id="uploadBtn">
+              <i class="bi bi-cloud-upload-fill"></i> Upload Document
+            </button>
+          </form>
+        </div>
+        <div class="upload-tips glass-card">
+          <h4><i class="bi bi-info-circle-fill"></i> Tips</h4>
+          <ul class="tips-list">
+            <li><i class="bi bi-check-circle-fill"></i> Use clear, readable scans</li>
+            <li><i class="bi bi-check-circle-fill"></i> Files under 10MB are accepted</li>
+            <li><i class="bi bi-check-circle-fill"></i> PDF format works best for documents</li>
+            <li><i class="bi bi-check-circle-fill"></i> Add tags for easier searching</li>
+            <li><i class="bi bi-check-circle-fill"></i> Set expiry dates for renewal reminders</li>
+          </ul>
+          <div class="storage-usage">
+            <h5>Storage</h5>
+            <div class="storage-bar"><div class="storage-fill" id="storageFill" style="width:0%"></div></div>
+            <p id="storageText">0 MB used</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PAGE: FAVOURITES ─── -->
+    <section class="page hidden" id="pageFavorites">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title"><i class="bi bi-star-fill text-orange"></i> Favourites</h2>
+          <p class="page-subtitle">Your starred documents</p>
+        </div>
+      </div>
+      <div id="favDocGrid" class="documents-grid"></div>
+    </section>
+
+    <!-- ─── PAGE: SHARED ─── -->
+    <section class="page hidden" id="pageShared">
+      <div class="page-header">
+        <div>
+          <h2 class="page-title">Shared Documents</h2>
+          <p class="page-subtitle">Track documents you've shared</p>
+        </div>
+      </div>
+      <div id="sharedTable" class="shared-table-wrap"></div>
+    </section>
+
+    <!-- ─── PAGE: PROFILE ─── -->
+    <section class="page hidden" id="pageProfile">
+      <div class="page-header">
+        <h2 class="page-title">My Profile</h2>
+      </div>
+      <div class="profile-layout">
+        <div class="profile-card glass-card">
+          <div class="profile-avatar-lg" id="profileAvatarLg">R</div>
+          <h3 id="profileName">Rahul Sharma</h3>
+          <p id="profileEmail" class="profile-email">rahul@example.com</p>
+          <span class="badge-verified"><i class="bi bi-patch-check-fill"></i> Verified User</span>
+          <div class="profile-stats">
+            <div class="pstat"><span id="pstatDocs">0</span><label>Docs</label></div>
+            <div class="pstat"><span id="pstatSize">0 MB</span><label>Used</label></div>
+            <div class="pstat"><span id="pstatFav">0</span><label>Fav</label></div>
+          </div>
+        </div>
+        <div class="profile-details glass-card">
+          <h4><i class="bi bi-person-lines-fill"></i> Account Details</h4>
+          <div class="detail-row"><label>Full Name</label><span id="detailName">—</span></div>
+          <div class="detail-row"><label>Email</label><span id="detailEmail">—</span></div>
+          <div class="detail-row"><label>Phone</label><span id="detailPhone">—</span></div>
+          <div class="detail-row"><label>Aadhaar</label><span id="detailAadhaar">—</span></div>
+          <div class="detail-row"><label>Member Since</label><span id="detailJoined">—</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ═════════════════════════════════════════════════════════ -->
+<!--  MODALS                                                    -->
+<!-- ═════════════════════════════════════════════════════════ -->
+
+<!-- Document Detail Modal -->
+<div class="modal-overlay hidden" id="docModal">
+  <div class="modal-box glass-card">
+    <button class="modal-close" onclick="closeModal('docModal')"><i class="bi bi-x-lg"></i></button>
+    <div id="docModalContent"></div>
+  </div>
+</div>
+
+<!-- Share Modal -->
+<div class="modal-overlay hidden" id="shareModal">
+  <div class="modal-box glass-card" style="max-width:480px">
+    <button class="modal-close" onclick="closeModal('shareModal')"><i class="bi bi-x-lg"></i></button>
+    <h3><i class="bi bi-share-fill"></i> Share Document</h3>
+    <div class="form-group mt-1">
+      <label>Recipient Email</label>
+      <input type="email" id="shareEmail" placeholder="recipient@example.com"/>
+    </div>
+    <div class="form-group">
+      <label>Access Type</label>
+      <select id="shareAccess">
+        <option value="view">View Only</option>
+        <option value="download">View & Download</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Expires On (optional)</label>
+      <input type="datetime-local" id="shareExpiry"/>
+    </div>
+    <div id="shareResult" class="share-result hidden">
+      <label>Share Link:</label>
+      <div class="share-link-box">
+        <span id="shareLinkText"></span>
+        <button onclick="copyShareLink()" title="Copy"><i class="bi bi-clipboard-fill"></i></button>
+      </div>
+    </div>
+    <button class="btn-primary btn-block" onclick="submitShare()">
+      <i class="bi bi-send-fill"></i> Generate Share Link
+    </button>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

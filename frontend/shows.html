@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Show — CineBook</title>
+    <meta name="description" content="Select a show time for your chosen movie">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <h1>🎬 CineBook</h1>
+            <p class="tagline">Movie Ticket Booking System — DBMS Project</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="steps">
+            <span class="step done">① Select Movie</span>
+            <span class="step active">② Select Show</span>
+            <span class="step">③ Select Seat</span>
+            <span class="step">④ Confirm</span>
+        </div>
+
+        <div id="breadcrumb" class="breadcrumb">
+            <a href="index.html">← Back to Movies</a>
+        </div>
+
+        <section class="card">
+            <h2 id="movie-title-heading">Shows for Movie</h2>
+            <p class="info">
+                📌 <strong>DB Operation:</strong>
+                <code>SELECT s.show_id, s.show_time, t.name, t.location
+FROM Shows s JOIN Theaters t ON s.theater_id = t.theater_id
+WHERE s.movie_id = ?</code>
+            </p>
+
+            <div id="show-list" class="show-list">
+                <p class="loading">Loading shows from database...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>DBMS Project — MySQL + Node.js + Express | Tables: Users, Movies, Theaters, Shows, Seats, Bookings</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

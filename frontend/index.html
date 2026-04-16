@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking System</title>
+    <meta name="description" content="Book movie tickets online — DBMS project demonstrating MySQL operations">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <header class="site-header">
+        <div class="header-inner">
+            <h1>🎬 CineBook</h1>
+            <p class="tagline">Movie Ticket Booking System — DBMS Project</p>
+        </div>
+    </header>
+
+    <!-- ── Main Content ───────────────────────────────────── -->
+    <main class="container">
+
+        <!-- Step indicator -->
+        <div class="steps">
+            <span class="step active">① Select Movie</span>
+            <span class="step">② Select Show</span>
+            <span class="step">③ Select Seat</span>
+            <span class="step">④ Confirm</span>
+        </div>
+
+        <!-- User selection (simulates login for demo) -->
+        <section class="card" id="user-section">
+            <h2>Select Your Profile</h2>
+            <p class="info">
+                📌 <strong>DB Operation:</strong>
+                <code>SELECT user_id, name, email FROM Users ORDER BY name</code>
+            </p>
+            <div id="user-list" class="user-list">
+                <p class="loading">Loading users from database...</p>
+            </div>
+
+            <!-- ── Register New User Form ─────────────────────── -->
+            <div class="register-toggle">
+                <button class="btn-outline" id="toggle-register-btn" onclick="toggleRegisterForm()">
+                    ➕ Register New User
+                </button>
+            </div>
+
+            <div id="register-form" class="register-form" style="display:none;">
+                <h3>Register New User</h3>
+                <p class="info">
+                    📌 <strong>DB Operation:</strong>
+                    <code>INSERT INTO Users (name, email) VALUES (?, ?)</code><br>
+                    <small>UNIQUE constraint on email prevents duplicate registrations.</small>
+                </p>
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input type="text" id="reg-name" placeholder="e.g. John Doe" maxlength="100">
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input type="email" id="reg-email" placeholder="e.g. john@example.com" maxlength="150">
+                </div>
+                <div class="form-actions">
+                    <button class="btn-primary" id="register-btn" onclick="registerUser()">Register</button>
+                    <button class="btn-outline" onclick="toggleRegisterForm()">Cancel</button>
+                </div>
+                <p id="register-msg" class="register-msg" style="display:none;"></p>
+            </div>
+        </section>
+
+        <!-- Movie list — loaded from MySQL via API -->
+        <section class="card" id="movies-section" style="display:none;">
+            <h2>Now Showing</h2>
+            <p class="info">
+                📌 <strong>DB Operation:</strong>
+                <code>SELECT movie_id, title, genre, duration FROM Movies</code>
+            </p>
+            <div id="movie-list" class="movie-grid">
+                <p class="loading">Loading movies from database...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>DBMS Project — MySQL + Node.js + Express | Tables: Users, Movies, Theaters, Shows, Seats, Bookings</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
